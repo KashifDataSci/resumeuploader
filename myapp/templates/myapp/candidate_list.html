@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Candidates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #878fb5 0%, #bf8df2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+        }
+        
+        .count-badge {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .add-button {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .add-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .candidate-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .candidate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .candidate-name {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .candidate-info {
+            color: #666;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .candidate-info i {
+            margin-right: 8px;
+            color: #667eea;
+        }
+        
+        .view-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .view-button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .no-candidates {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .no-candidates h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background: #fff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #667eea;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> All Candidates</h1>
+            <span class="count-badge">Total: {{ total_count }}</span>
+        </div>
+        
+        <a href="{% url 'myapp:resume_upload' %}" class="add-button">+ Add New Candidate</a>
+        
+        {% if candidates %}
+            <div class="candidate-grid">
+                {% for candidate in candidates %}
+                    <div class="candidate-card" onclick="window.location.href='{% url 'myapp:candidate_detail' candidate.pk %}'">
+                        <div class="candidate-name">{{ candidate.name }}</div>
+                        
+                        <div class="candidate-info">
+                             {{ candidate.email }}
+                        </div>
+                        
+                        <div class="candidate-info">
+                             {{ candidate.city }}, {{ candidate.state }}
+                        </div>
+                        
+                        <div class="candidate-info">
+                             {{ candidate.date_of_birth|date:"F d, Y" }}
+                        </div>
+                        
+                        <span class="date-badge">
+                            Applied: {{ candidate.created_at|date:"M d, Y" }}
+                        </span>
+                        
+                        <a href="{% url 'myapp:candidate_detail' candidate.pk %}" class="view-button">
+                            View Details →
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-candidates">
+                <h2>No Candidates Yet</h2>
+                <p>Start by adding your first candidate using the button above.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Resume</title>
+
+<style>
+/* ---------- PAGE BACKGROUND ---------- */
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg, #878fb5 0%, #bf8df2 100%);
+    font-family: "Segoe UI", sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ---------- CARD ---------- */
+.card{
+    background:#fff;
+    width:600px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    text-align:center;
+}
+
+/* ---------- HEADER ---------- */
+.card h1{
+    margin-top:0;
+    margin-bottom:20px;
+    font-size:26px;
+}
+
+/* ---------- LINK BUTTON ---------- */
+
+.view-candidates-link{
+    display:inline-block;
+    background:#667eea;
+    color:#fff;
+    padding:12px 25px;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.view-candidates-link:hover{
+    background:#764ba2;
+}
+
+/* ---------- FORM ---------- */
+
+form{
+    text-align:left;
+    
+}
+
+form p{
+    margin-bottom:15px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:#667eea;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+button{
+    width:100%;
+    padding:12px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#764ba2;
+}
+
+/* ---------- MESSAGES ---------- */
+.alert{
+    background:#e6f4ea;
+    color:#2e7d32;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:15px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1> Resume Upload</h1>
+
+    <a href="{% url 'myapp:candidate_list' %}" class="view-candidates-link">
+         View All Candidates
+    </a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Application</button>
+    </form>
+
+</div>
+
+</body>
+</html>

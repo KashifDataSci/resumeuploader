@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ candidate.name }} - Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #878fb5 0%, #bf8df2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .profile-image-container {
+            text-align: center;
+            margin: 20px auto 20px;
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .no-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 5px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .info-value {
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .cities-list {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .city-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ candidate.name }}</h1>
+            <p>Application submitted on {{ candidate.created_at|date:"F d, Y" }}</p>
+        </div>
+        
+        <div class="profile-image-container">
+            {% if candidate.profile_image %}
+                <img src="{{ candidate.profile_image.url }}" alt="{{ candidate.name }}" class="profile-image">
+            {% else %}
+                <div class="no-image">{{ candidate.name|first|upper }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="content">
+            <!-- Personal Information -->
+            <div class="section">
+                <h2 class="section-title"> Personal Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">{{ candidate.name }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value">{{ candidate.email }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">{{ candidate.date_of_birth|date:"F d, Y" }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">
+                      {{ age }} years
+                    </div>
+</div>
+
+                </div>
+            </div>
+            
+            <!-- Location Information -->
+            <div class="section">
+                <h2 class="section-title"> Location Details</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Locality</div>
+                        <div class="info-value">{{ candidate.locality }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">City</div>
+                        <div class="info-value">{{ candidate.city }}</div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-label">State</div>
+                        <div class="info-value">{{ candidate.state }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Preferences -->
+            <div class="section">
+                <h2 class="section-title"> Job Preferences</h2>
+                <div class="info-item">
+                    <div class="info-label">Preferred Cities</div>
+                    <div class="cities-list">
+                        {% for city in candidate.job_preference_city %}
+                            <span>{{ city }}</span>
+                        {% empty %}
+                            <span class="info-value">Not specified</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Documents -->
+            <div class="section">
+                <h2 class="section-title"> Documents</h2>
+                <div class="info-grid">
+                    {% if candidate.resume %}
+                        <div class="info-item">
+                            <div class="info-label">Resume</div>
+                            <div class="info-value">
+                                <a href="{{ candidate.resume.url }}" download class="btn btn-success" style="margin-top: 10px;">
+                                     Download Resume
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    {% if candidate.profile_image %}
+                        <div class="info-item">
+                            <div class="info-label">Profile Image</div>
+                            <div class="info-value">
+                                <a href="{{ candidate.profile_image.url }}" target="_blank" class="btn btn-primary" style="margin-top: 10px;">
+                                     View Full Size
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="buttons">
+                <a href="{% url 'myapp:candidate_list' %}" class="btn btn-secondary">
+                    ← Back to List
+                </a>
+                <a href="{% url 'myapp:resume_upload' %}" class="btn btn-primary">
+                    + Add New Candidate
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
